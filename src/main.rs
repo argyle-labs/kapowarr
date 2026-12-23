@@ -8,5 +8,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("kapowarr")
         .version(env!("CARGO_PKG_VERSION"))
         .service(kapowarr::KapowarrServiceBackend::new("kapowarr"))
-        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
+        .serve()
 }
