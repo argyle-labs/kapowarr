@@ -6,7 +6,6 @@ plugin_toolkit::instrument::bootstrap!();
 use plugin_toolkit::plugin::Plugin;
 fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("kapowarr")
-        .version(env!("CARGO_PKG_VERSION"))
         .service(kapowarr::KapowarrServiceBackend::new("kapowarr"))
         .serve()
 }
