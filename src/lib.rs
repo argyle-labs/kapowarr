@@ -1,7 +1,3 @@
-//! Kapowarr's `ServiceBackend` — deploy/backup/restore of the Kapowarr
-//! instance itself. Kapowarr is not Servarr-shaped (its own API, not the
-//! shared *arr `X-Api-Key` client), so this plugin carries no typed API
-//! client and no `#[orca_tool]` surface — service-backend only.
 
 use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
 
@@ -39,8 +35,6 @@ impl ServiceBackend for KapowarrServiceBackend {
         5656
     }
 
-    /// `/app/db` is the only persistent state; `/downloads` and
-    /// `/data/media/*` are bulk/operational mounts excluded from backup.
     fn data_paths(&self) -> Vec<String> {
         vec!["/app/db".to_string()]
     }

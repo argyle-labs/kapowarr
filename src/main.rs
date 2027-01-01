@@ -1,11 +1,8 @@
-//! Dynamic (subprocess) entrypoint for the kapowarr plugin.
-//!
-//! Service-backend only — deploy/backup/restore of the Kapowarr instance
-//! itself. No `#[orca_tool]` surface to force-link.
 plugin_toolkit::instrument::bootstrap!();
-use plugin_toolkit::plugin::Plugin;
+use plugin_toolkit::plugin::PluginServer;
+
 fn main() -> plugin_toolkit::anyhow::Result<()> {
-    Plugin::named("kapowarr")
+    PluginServer::named("kapowarr", plugin_toolkit::plugin_version!())
         .service(kapowarr::KapowarrServiceBackend::new("kapowarr"))
         .serve()
 }
